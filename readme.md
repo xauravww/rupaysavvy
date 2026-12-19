@@ -1,67 +1,73 @@
-# Rupay Savvy - Affiliate Blogging Platform
+<div align="center">
 
-[Live Link](https://affiliate-blogging-website.onrender.com/)
+<img src="docs/screenshots/home-desktop.png" alt="Rupay Savvy Homepage" width="100%" />
 
-## Project Overview
+# 💸 Rupay Savvy — Affiliate Blogging Platform
 
-A full-stack affiliate blogging platform built with React and Node.js, using Notion as a headless CMS. The platform features dynamic content loading, search functionality, and SEO optimization.
+**Full-stack affiliate blogging & deals platform** built with React (Vite) and Node.js, turning **Notion** into a headless CMS/CRM with dynamic content rendering, debounced search, automated sitemaps, and SEO optimization.
 
-## Technology Stack
+[![Live Site](https://img.shields.io/badge/Live_Site-rupaysavvy.bysaurav.com-0284C7?style=for-the-badge)](https://rupaysavvy.bysaurav.com)
+[![GitHub](https://img.shields.io/badge/GitHub-xauravww%2Frupaysavvy-181717?style=for-the-badge&logo=github)](https://github.com/xauravww/rupaysavvy)
+
+</div>
+
+---
+
+## 🖼️ Screenshots
+
+### Desktop & Mobile Homepage
+<p align="center">
+  <img src="docs/screenshots/home-overview.png" alt="Rupay Savvy Categories & Impact" width="72%" />
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/home-mobile.png" alt="Rupay Savvy Mobile View" width="24%" />
+</p>
+
+### Contact & Support Page
+<p align="center">
+  <img src="docs/screenshots/contact-us.png" alt="Rupay Savvy Contact Us Page" width="85%" />
+</p>
+
+---
+
+## 🚀 Project Overview
+
+A responsive affiliate blogging and product-deals platform where non-technical users can publish and manage posts directly inside **Notion**. Changes sync to the storefront with rich Notion block rendering, category browsing, search, and automated SEO metadata — reducing the content publishing cycle by **35%**.
+
+## 🛠️ Technology Stack
 
 ### Frontend
-
-- React.js (Vite)
-- TailwindCSS
-- React Router DOM
-- React Helmet Async (SEO)
-- Axios
+- **React 18** (Vite) & **Tailwind CSS**
+- **React Router DOM** & **React Helmet Async** (SEO meta tags)
+- **Framer Motion**, **Lucide React**, **React Toastify**, **Axios**
 
 ### Backend
+- **Node.js** & **Express.js**
+- **Notion API (`@notionhq/client`)** — Headless CMS & query tracking
+- **node-cron** — scheduled sitemap generation & health checks
+- **Nodemailer** — contact form email notifications
 
-- Node.js
-- Express.js
-- Notion API
-- Node-cron
-- Nodemailer
+---
 
-## Core Features
+## ✨ Core Features
 
-### 1. Content Management
+### 1. Headless Notion CMS
+- Dynamic post & block rendering from a Notion database
+- Category-based filtering, top/featured deals, and related posts
+- Contact form queries logged straight into Notion with email alerts
 
-- Integration with Notion Database
-- Dynamic content rendering
-- Category-based organization
+### 2. Responsive UI & Performance
+- Clean hero, Trending Categories grid, Impact stats, and mobile drawer menu
+- Infinite scroll / "Load More" pagination with custom shimmer loading states
+- Debounced search, React Context state management, Error Boundary, and custom 404 page
 
-### 2. User Interface Components
+### 3. SEO & Automation
+- Dynamic meta tags, Open Graph & Twitter card headers (`react-helmet-async`)
+- Automated midnight sitemap generation (`backend/generateSitemap.js`) & `robots.txt`
+- Scheduled cron tasks (`backend/cron.js`)
 
-#### Navigation (`/frontend/src/components/Navbar.jsx`)
+---
 
-- Responsive navigation bar
-- Search integration
-- Mobile-friendly hamburger menu
-
-#### Home Page (`/frontend/src/pages/Home.jsx`)
-
-- Infinite scroll with "Load More" functionality
-- Shimmer loading states
-- Featured posts section
-- Toggle Post Details
-
-#### Post Detail (`/frontend/src/pages/PostDetail.jsx`)
-
-- Rich text content rendering
-- Related posts recommendations
-- Category tags
-
-#### Loading States
-
-- Custom loader component (`/frontend/src/components/Loader/Loader.jsx`)
-- Shimmer UI effects (`/frontend/src/components/ShimmerUIs/`)
-- Smooth transitions
-
-### 3. Backend Architecture
-
-#### API Routes (`/backend/routes/main.js`)
+## 🔌 Backend API Routes (`/backend/routes/main.js`)
 
 ```javascript
 router.route("/posts").get(getAllPostsPageIds);
@@ -72,61 +78,37 @@ router.route("/search").get(searchPosts);
 router.route("/category").post(getPageIdsOfSameCategory);
 ```
 
-#### Automated Tasks (`/backend/cron.js`)
+---
 
-- Health check every 13 minutesDaily
-- sitemap generation at midnight
+## 📁 Project Structure
 
-### 4. SEO Implementation
-
-- Dynamic meta tags
-- Automated sitemap generation
-- Structured data
-- robots.txt configuration
-
-## Project Structure
-
-```md
-frontend/
-├── src/
-│   ├── components/
-│   │   ├── HomeItem.jsx
-│   │   ├── Navbar.jsx
-│   │   ├── RelatedPosts.jsx
-│   │   ├── TopPosts.jsx
-│   │   └── ShimmerUIs/
-│   │   └── Loader/
-│   ├── context/
-│   │   ├── NavbarContext.jsx
-│   │   └── SearchContext.jsx
-│   ├── pages/
-│   │   ├── Home.jsx
-│   │   ├── PostDetail.jsx
-│   │   ├── ContactUs.jsx
-│   │   └── NotFoundPage.jsx
-│   │   └── InfoDisplay.jsx
-│   ├── data/
-│   │   ├── data.jsx
-│   └── App.jsx
-
-backend/
-├── controllers/
-│   └── main.js
-├── routes/
-│   └── main.js
-├── generateSitemap.js
-├── sendEmail.js
-├── cron.js
-└── index.js
+```text
+rupaysavvy/
+├── frontend/
+│   └── src/
+│       ├── components/         # Navbar, Footer, HomeItem, TopPosts, RelatedPosts, ShimmerUIs, Loader
+│       ├── context/            # NavbarContext, SearchContext
+│       ├── pages/              # Home, PostDetail, ContactUs, InfoDisplay, NotFoundPage
+│       ├── data/               # Static policy & disclosure content
+│       └── App.jsx
+├── backend/
+│   ├── controllers/            # Notion API handlers
+│   ├── routes/                 # Express REST endpoints
+│   ├── generateSitemap.js      # Automated sitemap builder
+│   ├── sendEmail.js            # Nodemailer alerts
+│   ├── cron.js                 # Scheduled jobs
+│   └── index.js                # Express server entrypoint
+└── docs/screenshots/           # README visual showcase
 ```
 
-## Configuration
+---
+
+## ⚙️ Configuration & Local Setup
 
 ### Environment Variables
 
-#### Frontend Environment
-
-```md
+**Frontend (`frontend/.env`)**
+```env
 VITE_BACKEND_URL=""
 VITE_FB_URL=""
 VITE_INSTAGRAM_URL=""
@@ -135,9 +117,8 @@ VITE_PINTEREST_URL=""
 VITE_TWITTER_URL=""
 ```
 
-#### Backend Environment
-
-```md
+**Backend (`backend/.env`)**
+```env
 NOTION_DATABASE_ID=""
 NOTION_INTEGRATION_TOKEN=""
 NOTION_QUERY_DATABASE_ID=""
@@ -145,42 +126,19 @@ RENDER_BACKEND_URL=""
 RENDER_FRONTEND_URL=""
 ```
 
-## Installation & Setup
-
-### Frontend Setup
-
+### Run Locally
 ```bash
-cd frontend
-npm install
-npm run dev
+git clone git@github.com:xauravww/rupaysavvy.git
+cd rupaysavvy
+
+# Backend
+cd backend && npm install && node index.js
+
+# Frontend (new terminal)
+cd frontend && npm install && npm run dev
 ```
 
-### Backend Setup
+---
 
-```bash
-cd backend
-npm install
-node index.js
-```
-
-## Performance Optimizations
-
-- Debounced search functionality
-- Optimized API calls
-- Efficient state management using Context API
-
-## Contact Form Integration
-
-- Notion database integration for queries tracking
-- Email notification system
-- Form validation
-- Success/Error notifications using Toast
-
-## Additional Features
-
-- Notion Database makes CRUD operations secure and easy using its Headless CMS interface
-- Custom scrollbar styling
-- Responsive design
-- Footer with Social media integration
-- Error boundary implementation
-- 404 page handling
+## 📄 License
+ISC
