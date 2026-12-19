@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { FiTrendingUp, FiUsers, FiShoppingCart, FiStar } from 'react-icons/fi';
+import { TrendingUp, Users, IndianRupee, Star } from 'lucide-react';
 
 const StatsCounter = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -15,37 +15,37 @@ const StatsCounter = () => {
   const stats = [
     {
       id: 'deals',
-      icon: FiTrendingUp,
+      icon: TrendingUp,
       label: 'Active Deals',
       target: 1250,
       suffix: '+',
-      color: 'text-blue-500'
+      color: 'text-sky-600 bg-sky-50 border-sky-100'
     },
     {
       id: 'users',
-      icon: FiUsers,
-      label: 'Happy Customers',
+      icon: Users,
+      label: 'Happy Shoppers',
       target: 15000,
       suffix: '+',
-      color: 'text-green-500'
+      color: 'text-emerald-600 bg-emerald-50 border-emerald-100'
     },
     {
       id: 'savings',
-      icon: FiShoppingCart,
+      icon: IndianRupee,
       label: 'Money Saved',
       target: 2500000,
       prefix: '₹',
       suffix: '+',
-      color: 'text-orange-500'
+      color: 'text-amber-600 bg-amber-50 border-amber-100'
     },
     {
       id: 'rating',
-      icon: FiStar,
+      icon: Star,
       label: 'Average Rating',
       target: 4.8,
       suffix: '/5',
       decimal: true,
-      color: 'text-yellow-500'
+      color: 'text-slate-700 bg-slate-100 border-slate-200'
     }
   ];
 
@@ -119,9 +119,9 @@ const StatsCounter = () => {
                 key={stat.id}
                 className="text-center group"
               >
-                <div className="bg-white rounded-2xl p-8 shadow-medium hover:shadow-large transition-all duration-300 transform hover:scale-105">
-                  <div className={`w-16 h-16 mx-auto mb-4 ${stat.color} bg-neutral-100 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
-                    <IconComponent size={32} />
+                <div className="bg-white rounded-2xl p-6 md:p-8 border border-neutral-200/80 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
+                  <div className={`w-12 h-12 mx-auto mb-4 border rounded-xl flex items-center justify-center ${stat.color}`}>
+                    <IconComponent className="w-6 h-6" strokeWidth={1.85} />
                   </div>
                   
                   <div className="text-3xl md:text-4xl font-bold text-neutral-800 mb-2">

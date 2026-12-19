@@ -1,5 +1,6 @@
 import { useEffect, useState, useContext } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import { ExternalLink, Calendar, ArrowLeft } from "lucide-react";
 import axios from "axios";
 import { navbarContext } from "../context/NavbarContext";
 import TopPosts from "../components/TopPosts";
@@ -29,6 +30,7 @@ function PostDetail() {
   }, [isNavbarVisible]);
 
   useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
     const fetchData = async () => {
       setLoading(true);
       try {
@@ -93,23 +95,27 @@ function PostDetail() {
           </div>
         </div>
       ) : (
-        <div className="bg-gradient-to-br from-neutral-50 to-white min-h-screen">
+        <div className="bg-white min-h-screen">
           {showCustomBar && (ProductUrl || CurrentPrice || OldPrice) && (
-            <div className="custom-bar-overlay fixed w-full bg-white/95 backdrop-blur-sm h-28 flex justify-end gap-10 items-center pr-8 top-0 z-10 border-b border-neutral-200 shadow-lg">
-              <div className="custom-bar">
+            <div className="custom-bar-overlay fixed w-full bg-white/95 backdrop-blur-md h-16 flex justify-between items-center px-6 md:px-10 top-0 z-20 border-b border-neutral-200/80">
+              <div className="hidden sm:block font-semibold text-neutral-900 truncate max-w-md">
+                {ProductTitle}
+              </div>
+              <div className="custom-bar ml-auto">
                 <div className="flex items-center gap-4">
                   {OldPrice && (
-                    <span className="line-through text-neutral-500 text-lg">₹{OldPrice}</span>
+                    <span className="line-through text-neutral-400 text-sm">₹{OldPrice}</span>
                   )}
                   {CurrentPrice && (
-                    <span className="font-bold text-2xl text-primary-600">₹{CurrentPrice}</span>
+                    <span className="font-bold text-xl text-primary-600">₹{CurrentPrice}</span>
                   )}
                   {ProductUrl && (
                     <button
-                      className="btn rounded-xl bg-primary-500 hover:bg-primary-600 px-8 py-3 text-white font-semibold transition-all duration-200 transform hover:scale-105 shadow-lg"
+                      className="inline-flex items-center gap-2 rounded-xl bg-primary-600 hover:bg-primary-700 px-5 py-2 text-sm text-white font-semibold transition-all duration-200 shadow-sm hover:shadow"
                       onClick={handleRedirect}
                     >
-                      BUY IT NOW
+                      View Deal
+                      <ExternalLink className="w-4 h-4" />
                     </button>
                   )}
                 </div>
@@ -117,6 +123,14 @@ function PostDetail() {
             </div>
           )}
           <div className="container mx-auto px-6 py-8 max-w-7xl">
+            <button
+              type="button"
+              onClick={() => navigate(-1)}
+              className="inline-flex items-center gap-2 text-sm font-medium text-neutral-500 hover:text-neutral-900 mb-6 transition-colors"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Back to deals
+            </button>
             <div className="flex flex-col lg:flex-row gap-8">
             <Helmet>
               <title>{ProductTitle} - Rupay Savvy</title>
@@ -124,13 +138,13 @@ function PostDetail() {
               <meta property="og:title" content={`${ProductTitle} - Rupay Savvy`} />
               <meta property="og:description" content={ProductAbout} />
               <meta property="og:type" content="article" />
-              <meta property="og:url" content={`https://rupaysavvy.in/${id}`} />
+              <meta property="og:url" content={`https://rupaysavvy.bysaurav.com/${id}`} />
               <meta property="og:image" content={imgUrl} />
               <meta name="twitter:card" content="summary_large_image" />
               <meta name="twitter:title" content={`${ProductTitle} - Rupay Savvy`} />
               <meta name="twitter:description" content={ProductAbout} />
               <meta name="twitter:image" content={imgUrl} />
-              <link rel="canonical" href={`https://rupaysavvy.in/${id}`} />
+              <link rel="canonical" href={`https://rupaysavvy.bysaurav.com/${id}`} />
 
               {/* Structured Data for Product */}
               <script type="application/ld+json">
@@ -156,51 +170,63 @@ function PostDetail() {
             </Helmet>
               {/* Main Product Section */}
               <div className="flex-1">
-                <div className="bg-white rounded-2xl shadow-xl p-8 mb-8 border border-neutral-200">
-                  <div className="flex flex-col md:flex-row gap-8">
-                    <div className="md:w-1/3">
+                <div className="pb-10 mb-10 border-b border-neutral-200/80">
+                  <div className="flex flex-col md:flex-row gap-8 md:gap-10 items-start">
+                    <div className="w-full md:w-2/5 bg-neutral-50 rounded-2xl overflow-hidden">
                       <img
                         src={imgUrl}
                         alt={`${ProductTitle} - Product Image`}
-                        className="w-full h-64 md:h-80 rounded-xl object-cover shadow-lg"
+                        className="w-full h-64 md:h-80 object-cover"
                         loading="lazy"
                       />
                     </div>
-                    <div className="md:w-2/3 space-y-6">
+                    <div className="w-full md:w-3/5 space-y-5">
                       <div>
-                        <h1 className="text-3xl md:text-4xl font-display font-bold text-neutral-900 mb-4 leading-tight">
+                        <h1 className="text-2xl md:text-4xl font-display font-bold text-neutral-900 mb-4 leading-tight tracking-tight">
                           {ProductTitle}
                         </h1>
-                        <div className="flex flex-wrap items-center gap-4 mb-6">
+                        <div className="flex flex-wrap items-center gap-3 mb-5">
                           {CurrentPrice && (
                             <div className="text-3xl font-bold text-primary-600">
                               ₹{CurrentPrice}
                             </div>
                           )}
                           {OldPrice && (
-                            <div className="text-xl line-through text-neutral-400">
+                            <div className="text-lg line-through text-neutral-400">
                               ₹{OldPrice}
                             </div>
                           )}
                           {DiscountRate !== "0%" && (
-                            <div className="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                            <div className="bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full text-xs font-semibold">
                               {DiscountRate} OFF
                             </div>
                           )}
                         </div>
-                        <p className="text-lg text-neutral-600 leading-relaxed">
+                        <p className="text-base text-neutral-600 leading-relaxed">
                           {ProductAbout}
                         </p>
                       </div>
+                      {ProductUrl && (
+                        <div className="pt-2">
+                          <button
+                            className="inline-flex items-center gap-2 rounded-xl bg-neutral-900 hover:bg-primary-600 px-7 py-3.5 text-white font-semibold transition-colors duration-200"
+                            onClick={handleRedirect}
+                          >
+                            View Deal
+                            <ExternalLink className="w-4 h-4" />
+                          </button>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>
                 {/* Product Details Content */}
-                <div className="bg-white rounded-2xl shadow-xl p-8 border border-neutral-200">
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="flex items-center gap-4">
-                      <span className="text-sm text-neutral-500">Published:</span>
-                      <span className="text-sm font-medium text-neutral-700">
+                <div>
+                  <div className="flex items-center mb-6 pb-4 border-b border-neutral-100">
+                    <div className="flex items-center gap-2 text-neutral-500">
+                      <Calendar className="w-4 h-4" />
+                      <span className="text-sm">Published</span>
+                      <span className="text-sm font-medium text-neutral-800">
                         {PostDate && !isNaN(new Date(PostDate).getTime())
                           ? new Date(PostDate).toLocaleDateString("en-GB", {
                               day: "numeric",
@@ -210,17 +236,9 @@ function PostDetail() {
                           : ""}
                       </span>
                     </div>
-                    {isNavbarVisible && ProductUrl && (
-                      <button
-                        className="btn rounded-xl bg-primary-500 hover:bg-primary-600 px-8 py-3 text-white font-semibold transition-all duration-200 transform hover:scale-105 shadow-lg"
-                        onClick={handleRedirect}
-                      >
-                        BUY IT NOW
-                      </button>
-                    )}
                   </div>
 
-                  <div className="prose prose-lg max-w-none">
+                  <div className="space-y-4 text-neutral-700 leading-relaxed text-[15.5px]">
               {childrenData.map((item, index) => {
                 const color = item?.annotations?.color || "black";
 
@@ -248,43 +266,49 @@ function PostDetail() {
 
                 if (item.type === "heading_1") {
                   return (
-                    <h1
-                      className={`text-3xl`}
+                    <h2
+                      className="text-2xl font-display font-bold text-neutral-900 pt-5 pb-1 tracking-tight"
                       style={{
-                        color: `${
-                          color === "default" ? "black" : color || "black"
-                        }`,
+                        color:
+                          color === "default" ? undefined : color || undefined,
                       }}
                       key={index}
                     >
                       {item.value}
-                    </h1>
+                    </h2>
                   );
                 }
 
                 if (item.href) {
                   return (
-                    <li key={index}>
-                      <a href={item.href} className="text-blue-800">
+                    <div key={index} className="pl-4 border-l-2 border-primary-200 py-0.5">
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-primary-600 hover:text-primary-700 font-medium underline underline-offset-2"
+                      >
                         {item.value}
                       </a>
-                    </li>
+                    </div>
                   );
                 }
 
                 if (color === "green") {
                   return (
-                    <span key={index} className="text-green-800">
-                      {item.value}
-                    </span>
+                    <div key={index} className="flex items-start gap-2.5 text-emerald-700 font-medium">
+                      <span className="mt-2 w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+                      <span>{item.value}</span>
+                    </div>
                   );
                 }
 
                 if (color === "red") {
                   return (
-                    <span key={index} className="text-red-800">
-                      {item.value}
-                    </span>
+                    <div key={index} className="flex items-start gap-2.5 text-rose-700 font-medium">
+                      <span className="mt-2 w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" />
+                      <span>{item.value}</span>
+                    </div>
                   );
                 }
 
@@ -295,30 +319,43 @@ function PostDetail() {
                   case "heading_5":
                   case "heading_6":
                     return (
-                      <h1
-                        className={`text-2xl font-medium text-black`}
+                      <h3
+                        className="text-xl font-display font-semibold text-neutral-900 pt-4 pb-1 tracking-tight"
                         key={index}
                       >
                         {item.value}
-                      </h1>
+                      </h3>
                     );
                   case "bulleted_list_item":
-                    return <li key={index}>{item.value}</li>;
+                    return (
+                      <div key={index} className="flex items-start gap-2.5 pl-1">
+                        <span className="mt-2 w-1.5 h-1.5 rounded-full bg-neutral-400 shrink-0" />
+                        <span>{item.value}</span>
+                      </div>
+                    );
                   case "numbered_list_item":
-                    return <li key={index}>{item.value}</li>;
-                  case "paragraph":
-                    const textWithLinksHighlighted = item?.value?.replace(
+                    return (
+                      <div key={index} className="flex items-start gap-2.5 pl-1">
+                        <span className="text-xs font-semibold text-neutral-400 mt-1 shrink-0">•</span>
+                        <span>{item.value}</span>
+                      </div>
+                    );
+                  case "paragraph": {
+                    if (!item?.value?.trim()) return null;
+                    const textWithLinksHighlighted = item.value.replace(
                       /(https?:\/\/[^\s]+)/g,
-                      '<a href="$1" target="_blank" rel="noopener noreferrer" style="color:blue;">$1</a>'
+                      '<a href="$1" target="_blank" rel="noopener noreferrer" class="text-primary-600 underline underline-offset-2">$1</a>'
                     );
                     return (
                       <p
                         key={index}
+                        className="text-neutral-700 leading-relaxed"
                         dangerouslySetInnerHTML={{
                           __html: textWithLinksHighlighted,
                         }}
                       />
                     );
+                  }
                   default:
                     return null;
                 }
@@ -326,10 +363,11 @@ function PostDetail() {
                     {ProductUrl && (
                       <div className="mt-8 lg:hidden">
                         <button
-                          className="btn rounded-xl bg-primary-500 hover:bg-primary-600 px-8 py-4 w-full text-white font-semibold transition-all duration-200 transform hover:scale-105 shadow-lg"
+                          className="inline-flex items-center justify-center gap-2 rounded-xl bg-neutral-900 hover:bg-primary-600 px-7 py-3.5 w-full text-white font-semibold transition-colors duration-200"
                           onClick={handleRedirect}
                         >
-                          BUY IT NOW
+                          View Deal
+                          <ExternalLink className="w-4 h-4" />
                         </button>
                       </div>
                     )}
@@ -345,19 +383,17 @@ function PostDetail() {
 
             {/* Tags Section */}
             {category.length > 0 && (
-              <div className="container mx-auto px-6 py-8">
-                <div className="bg-white rounded-2xl shadow-xl p-8 border border-neutral-200">
-                  <h2 className="text-2xl font-display font-bold text-neutral-900 mb-6">Product Tags</h2>
-                  <div className="flex flex-wrap gap-3">
-                    {category.map((cat, index) => (
-                      <span
-                        key={index}
-                        className="px-4 py-2 bg-primary-100 text-primary-700 rounded-full text-sm font-medium hover:bg-primary-200 transition-colors duration-200"
-                      >
-                        #{cat}
-                      </span>
-                    ))}
-                  </div>
+              <div className="pt-8 mt-8 border-t border-neutral-200/80">
+                <h2 className="text-xl font-display font-bold text-neutral-900 mb-4">Product Tags</h2>
+                <div className="flex flex-wrap gap-2.5">
+                  {category.map((cat, index) => (
+                    <span
+                      key={index}
+                      className="px-3.5 py-1.5 bg-neutral-100 text-neutral-700 rounded-full text-xs font-medium hover:bg-neutral-200 transition-colors duration-200"
+                    >
+                      #{cat}
+                    </span>
+                  ))}
                 </div>
               </div>
             )}

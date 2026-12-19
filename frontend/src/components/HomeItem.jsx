@@ -1,5 +1,6 @@
 /* eslint-disable react/prop-types */
 import { useNavigate } from 'react-router-dom';
+import { ExternalLink } from 'lucide-react';
 
 export default function HomeComp({ CurrentPrice, DiscountRate, OldPrice, PostDate, ProductAbout, ProductTitle, id, imgUrl, ProductUrl }) {
     const navigate = useNavigate();
@@ -8,45 +9,61 @@ export default function HomeComp({ CurrentPrice, DiscountRate, OldPrice, PostDat
         window.location.href = ProductUrl;
     };
 
-
-
     return (
-        <div className='container min-w-[60vw] max-w-[90vw] mt-3 shadow-sm shadow-slate-400 rounded-md cursor-pointer lg:max-w-[60vw] lg:min-w-[60vw]'
+        <div
+            className="w-full bg-white border border-neutral-200/80 hover:border-neutral-300 rounded-2xl p-5 transition-colors duration-200 cursor-pointer"
             onClick={() => navigate(`/${id}`)}
         >
-            <div className='item-wrapper w-full flex flex-col gap-2 rounded-md px-5 py-2 bg-white'>
-                <div className='item flex justify-between gap-4'>
-                    <img src={imgUrl} alt="" className='w-[20vw] h-[20vw] md:w-32 md:h-32' />
-                    <div className='title-price-wrapper-outer w-full flex items-center justify-center'>
-                        <div className='title-price-wrapper-inner font-bold w-full'>
-                            <p>{ProductTitle}</p>
-                            <div className='price-wrapper font-thin text-1xl mt-2 flex text-center flex-row flex-wrap items-center gap-2'>
-                                {CurrentPrice && (<div className='price-new text-primary-600 font-bold text-xl'>₹{CurrentPrice}</div>)}
-                                {OldPrice && (<div className='price-old line-through text-neutral-400'>₹{OldPrice}</div>)}
-                                {DiscountRate!=="0%" && (<div className='discount-rate bg-red-500 text-white px-2 py-1 rounded-full text-sm font-semibold'>{DiscountRate} OFF</div>)}
-                            </div>
-                            <p className='font-normal hidden lg:block'>{ProductAbout}</p>
+            <div className="flex flex-col gap-3">
+                <div className="flex items-start gap-4 md:gap-5">
+                    <img
+                        src={imgUrl}
+                        alt={ProductTitle}
+                        className="w-24 h-24 md:w-28 md:h-28 rounded-xl object-cover bg-neutral-50 shrink-0"
+                    />
+                    <div className="flex-1 min-w-0">
+                        <h3 className="font-semibold text-base md:text-lg text-neutral-900 leading-snug line-clamp-2">
+                            {ProductTitle}
+                        </h3>
+                        <div className="mt-2 flex flex-wrap items-center gap-2.5">
+                            {CurrentPrice && (
+                                <span className="text-primary-600 font-bold text-xl">₹{CurrentPrice}</span>
+                            )}
+                            {OldPrice && (
+                                <span className="line-through text-neutral-400 text-sm">₹{OldPrice}</span>
+                            )}
+                            {DiscountRate && DiscountRate !== '0%' && (
+                                <span className="bg-emerald-50 text-emerald-700 px-2.5 py-0.5 rounded-full text-xs font-semibold">
+                                    {DiscountRate} OFF
+                                </span>
+                            )}
                         </div>
+                        <p className="text-sm text-neutral-600 mt-2 line-clamp-2 hidden lg:block">
+                            {ProductAbout}
+                        </p>
                     </div>
                 </div>
-                <p className='font-normal lg:hidden'>{ProductAbout}</p>
-                <div className='meta-details-wrapper flex flex-row justify-between items-center relative'>
-                    <p className='date italic text-slate-400 text-center'>{PostDate}</p>
-                   {ProductUrl && (
-                     <button className='hidden lg:block btn rounded-xl bg-primary-500 hover:bg-primary-600 px-6 py-2 w-auto text-white font-semibold transition-all duration-200 transform hover:scale-105 shadow-lg' onClick={(event) => {
-                        event.stopPropagation();
-                        handleRedirect();
-                    }}>BUY IT NOW</button>
-                   )}
-                </div>
 
-               {ProductUrl && (
-                 <button className='btn rounded-xl bg-primary-500 hover:bg-primary-600 px-6 py-3 w-full text-white font-semibold transition-all duration-200 transform hover:scale-105 shadow-lg lg:hidden' onClick={(event) => {
-                    event.stopPropagation();
-                    handleRedirect();
-                }}>BUY IT NOW</button>
-               )
-               }
+                <p className="text-sm text-neutral-600 line-clamp-2 lg:hidden">
+                    {ProductAbout}
+                </p>
+
+                <div className="flex items-center justify-between pt-2 border-t border-neutral-100">
+                    <span className="text-xs text-neutral-400">{PostDate}</span>
+                    {ProductUrl && (
+                        <button
+                            type="button"
+                            className="inline-flex items-center gap-1.5 rounded-xl bg-neutral-900 hover:bg-primary-600 px-4 py-2 text-xs md:text-sm text-white font-semibold transition-colors duration-200"
+                            onClick={(event) => {
+                                event.stopPropagation();
+                                handleRedirect();
+                            }}
+                        >
+                            View Deal
+                            <ExternalLink className="w-3.5 h-3.5" />
+                        </button>
+                    )}
+                </div>
             </div>
         </div>
     );

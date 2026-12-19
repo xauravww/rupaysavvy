@@ -1,42 +1,54 @@
-import React from 'react';
 import TopPosts from '../components/TopPosts';
 import { Helmet } from 'react-helmet-async';
-import Footer from '../components/Footer';
 
 function InfoDisplay({ textData, title }) {
-  const formattedText = textData.split('\n').map((str, index) => (
-    <React.Fragment key={index}>
-      {str}
-      <br />
-    </React.Fragment>
-  ));
+  const paragraphs = textData
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean);
 
   return (
-   <div className='bg-[#F2F2F2]'>
-       <div className='flex flex-col justify-between w-full mt-3 rounded-md bg-[#F2F2F2] lg:flex-row'>
-        <Helmet>
-          <title>{title} - Rupay Savvy</title>
-          <meta name='description' content={textData.substring(0, 160)} />
-          <meta property="og:title" content={`${title} - Rupay Savvy`} />
-          <meta property="og:description" content={textData.substring(0, 160)} />
-          <meta property="og:type" content="article" />
-          <meta name="twitter:card" content="summary" />
-          <meta name="twitter:title" content={`${title} - Rupay Savvy`} />
-          <meta name="twitter:description" content={textData.substring(0, 160)} />
-          <link rel="canonical" href={`https://rupaysavvy.in/${title.toLowerCase().replace(/\s+/g, '-').replace(/&/g, 'and')}`} />
-        </Helmet>
-        
-        <div className='w-full p-5 lg:max-w-[60vw] min-w-[60vw]'>
-          <div className='border border-red p-5 bg-white rounded-md'>
-            <div className='text-block'>
-              {formattedText}
+    <div className="bg-white min-h-screen">
+      <Helmet>
+        <title>{title} - Rupay Savvy</title>
+        <meta name="description" content={textData.substring(0, 160)} />
+        <meta property="og:title" content={`${title} - Rupay Savvy`} />
+        <meta property="og:description" content={textData.substring(0, 160)} />
+        <meta property="og:type" content="article" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content={`${title} - Rupay Savvy`} />
+        <meta name="twitter:description" content={textData.substring(0, 160)} />
+        <link
+          rel="canonical"
+          href={`https://rupaysavvy.bysaurav.com/${title.toLowerCase().replace(/\s+/g, '-').replace(/&/g, 'and')}`}
+        />
+      </Helmet>
+
+      <div className="container mx-auto px-6 py-10 max-w-7xl">
+        <div className="flex flex-col lg:flex-row gap-10">
+          <div className="flex-1 min-w-0">
+            <div className="pb-6 mb-8 border-b border-neutral-200/80">
+              <span className="inline-block text-xs font-semibold uppercase tracking-wider text-primary-600 mb-2">
+                Legal &amp; Info
+              </span>
+              <h1 className="text-3xl md:text-4xl font-display font-bold text-neutral-900 tracking-tight">
+                {title}
+              </h1>
+            </div>
+
+            <div className="space-y-4 text-neutral-700 leading-relaxed text-[15.5px]">
+              {paragraphs.map((para, index) => (
+                <p key={index}>{para}</p>
+              ))}
             </div>
           </div>
+
+          <div className="lg:w-80 shrink-0">
+            <TopPosts />
+          </div>
         </div>
-        <TopPosts />
       </div>
-      {/* <Footer /> */}
-   </div>
+    </div>
   );
 }
 

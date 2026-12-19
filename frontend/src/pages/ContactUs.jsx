@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import axios from 'axios';
+import { Mail, Clock, Send } from 'lucide-react';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import Loader from '../components/Loader/Loader';
@@ -32,34 +33,34 @@ const ContactUsPage = () => {
     };
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-neutral-50 to-neutral-100">
+        <div className="min-h-screen bg-white">
             <Helmet>
                 <title>Contact Us - Rupay Savvy</title>
                 <meta name="description" content="Get in touch with Rupay Savvy for any queries, feedback, or support. We're here to help you with your shopping decisions and product recommendations." />
                 <meta property="og:title" content="Contact Us - Rupay Savvy" />
                 <meta property="og:description" content="Get in touch with Rupay Savvy for queries, feedback, or support." />
-                <link rel="canonical" href="https://rupaysavvy.in/contact-us" />
+                <link rel="canonical" href="https://rupaysavvy.bysaurav.com/contact-us" />
             </Helmet>
 
             {/* Hero Section */}
-            <div className="bg-gradient-to-r from-primary-600 to-primary-700 text-white py-16">
+            <div className="bg-gradient-to-br from-primary-700 via-primary-600 to-sky-700 text-white py-14 md:py-16">
                 <div className="container mx-auto px-6 text-center">
-                    <h1 className="text-4xl md:text-5xl font-display font-bold mb-4">
+                    <h1 className="text-3xl md:text-5xl font-display font-bold mb-3 tracking-tight">
                         Get in Touch
                     </h1>
-                    <p className="text-xl text-primary-100 max-w-2xl mx-auto">
-                        Have questions about deals, products, or need support? We&apos;re here to help you make smart shopping decisions.
+                    <p className="text-base md:text-lg text-sky-100 max-w-2xl mx-auto">
+                        Have questions about deals, products, or need support? We&apos;re here to help.
                     </p>
                 </div>
             </div>
 
-            <div className="container mx-auto px-6 py-12">
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+            <div className="container mx-auto px-6 py-12 max-w-6xl">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
                     {/* Contact Form */}
                     <div className="lg:col-span-2">
-                        <div className="bg-white rounded-2xl shadow-large p-8">
-                            <h2 className="text-2xl font-display font-bold text-neutral-800 mb-6">Send us a Message</h2>
-                            <p className="text-neutral-600 mb-8">We&apos;d love to hear from you! Send us a message and we&apos;ll respond as soon as possible.</p>
+                        <div className="bg-white rounded-2xl border border-neutral-200/80 p-6 md:p-8">
+                            <h2 className="text-2xl font-display font-bold text-neutral-900 mb-2">Send us a Message</h2>
+                            <p className="text-neutral-500 text-sm mb-7">We&apos;d love to hear from you. Send us a message and we&apos;ll respond as soon as possible.</p>
 
                             <form onSubmit={handleSubmit} className="space-y-6">
                                 <div>
@@ -109,8 +110,9 @@ const ContactUsPage = () => {
                                 <button
                                     type="submit"
                                     disabled={loading}
-                                    className="w-full bg-primary-500 hover:bg-primary-600 disabled:bg-neutral-400 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-200 transform hover:scale-105 disabled:transform-none disabled:cursor-not-allowed"
+                                    className="w-full inline-flex items-center justify-center gap-2 bg-neutral-900 hover:bg-primary-600 disabled:bg-neutral-400 text-white font-semibold py-3.5 px-6 rounded-xl transition-colors duration-200 disabled:cursor-not-allowed"
                                 >
+                                    <Send className="w-4 h-4" />
                                     {loading ? 'Sending...' : 'Send Message'}
                                 </button>
 
@@ -124,33 +126,37 @@ const ContactUsPage = () => {
                     </div>
 
                     {/* Contact Info Sidebar */}
-                    <div className="space-y-8">
-                        <div className="bg-white rounded-2xl shadow-large p-6">
-                            <h3 className="text-xl font-display font-bold text-neutral-800 mb-4">Contact Information</h3>
+                    <div className="space-y-6">
+                        <div className="bg-white rounded-2xl border border-neutral-200/80 p-6">
+                            <h3 className="text-lg font-display font-bold text-neutral-900 mb-4">Contact Information</h3>
                             <div className="space-y-4">
-                                <div>
-                                    <h4 className="font-semibold text-neutral-700 mb-1">Email</h4>
-                                    <p className="text-neutral-600">rupaysavvy@gmail.com</p>
+                                <div className="flex items-start gap-3">
+                                    <div className="w-9 h-9 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+                                        <Mail className="w-4 h-4" />
+                                    </div>
+                                    <div>
+                                        <h4 className="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-0.5">Email</h4>
+                                        <p className="text-sm font-medium text-neutral-800">rupaysavvy@gmail.com</p>
+                                    </div>
                                 </div>
-                                <div>
-                                    <h4 className="font-semibold text-neutral-700 mb-1">Response Time</h4>
-                                    <p className="text-neutral-600">We typically respond within 24 hours</p>
+                                <div className="flex items-start gap-3">
+                                    <div className="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                                        <Clock className="w-4 h-4" />
+                                    </div>
+                                    <div>
+                                        <h4 className="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-0.5">Response Time</h4>
+                                        <p className="text-sm text-neutral-600">Typically within 24 hours</p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
 
-                        <div className="bg-gradient-to-br from-primary-50 to-primary-100 rounded-2xl p-6">
-                            <h3 className="text-xl font-display font-bold text-primary-800 mb-4">Quick Help</h3>
-                            <div className="space-y-3">
-                                <p className="text-primary-700 text-sm">
-                                    Looking for product recommendations? Include details about your budget and preferences.
-                                </p>
-                                <p className="text-primary-700 text-sm">
-                                    Found a broken link or deal? Let us know the product name and we&apos;ll fix it quickly.
-                                </p>
-                                <p className="text-primary-700 text-sm">
-                                    Want to suggest a product review? We love hearing about products you&apos;d like us to cover.
-                                </p>
+                        <div className="bg-neutral-50 border border-neutral-200/80 rounded-2xl p-6">
+                            <h3 className="text-lg font-display font-bold text-neutral-900 mb-3">Quick Help</h3>
+                            <div className="space-y-2.5 text-neutral-600 text-sm leading-relaxed">
+                                <p>Looking for product recommendations? Include your budget and preferences.</p>
+                                <p>Found a broken link or deal? Share the product name and we&apos;ll fix it quickly.</p>
+                                <p>Want to suggest a product review? Let us know what you&apos;d like covered.</p>
                             </div>
                         </div>
                     </div>

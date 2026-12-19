@@ -1,125 +1,125 @@
-import { useState } from 'react';
-import { FiSmartphone, FiMonitor, FiHeadphones, FiHome, FiShoppingBag, FiCamera, FiWatch, FiAirplay } from 'react-icons/fi';
+import {
+  Smartphone,
+  Laptop,
+  Headphones,
+  Home,
+  ShoppingBag,
+  Camera,
+  Watch,
+  Gamepad2,
+  ArrowUpRight,
+} from "lucide-react";
 
 const TrendingCategories = () => {
-  const [hoveredCategory, setHoveredCategory] = useState(null);
-
   const categories = [
     {
       id: 1,
-      name: 'Electronics',
-      icon: FiSmartphone,
-      color: 'from-blue-500 to-blue-600',
-      deals: '150+ deals',
-      description: 'Latest smartphones, tablets & gadgets'
+      name: "Electronics",
+      icon: Smartphone,
+      iconBg: "bg-sky-50 text-sky-600 border-sky-100",
+      deals: "150+ deals",
+      description: "Smartphones, tablets, and daily tech",
     },
     {
       id: 2,
-      name: 'Computers',
-      icon: FiMonitor,
-      color: 'from-purple-500 to-purple-600',
-      deals: '89+ deals',
-      description: 'Laptops, desktops & accessories'
+      name: "Computers",
+      icon: Laptop,
+      iconBg: "bg-slate-100 text-slate-700 border-slate-200",
+      deals: "89+ deals",
+      description: "Laptops, monitors, and desk setups",
     },
     {
       id: 3,
-      name: 'Audio',
-      icon: FiHeadphones,
-      color: 'from-green-500 to-green-600',
-      deals: '67+ deals',
-      description: 'Headphones, speakers & audio gear'
+      name: "Audio",
+      icon: Headphones,
+      iconBg: "bg-emerald-50 text-emerald-600 border-emerald-100",
+      deals: "67+ deals",
+      description: "Headphones, earbuds, and speakers",
     },
     {
       id: 4,
-      name: 'Home & Garden',
-      icon: FiHome,
-      color: 'from-orange-500 to-orange-600',
-      deals: '120+ deals',
-      description: 'Home appliances & garden tools'
+      name: "Home & Kitchen",
+      icon: Home,
+      iconBg: "bg-amber-50 text-amber-600 border-amber-100",
+      deals: "120+ deals",
+      description: "Appliances, lighting, and essentials",
     },
     {
       id: 5,
-      name: 'Fashion',
-      icon: FiShoppingBag,
-      color: 'from-pink-500 to-pink-600',
-      deals: '200+ deals',
-      description: 'Clothing, shoes & accessories'
+      name: "Fashion",
+      icon: ShoppingBag,
+      iconBg: "bg-rose-50 text-rose-600 border-rose-100",
+      deals: "200+ deals",
+      description: "Apparel, footwear, and accessories",
     },
     {
       id: 6,
-      name: 'Photography',
-      icon: FiCamera,
-      color: 'from-indigo-500 to-indigo-600',
-      deals: '45+ deals',
-      description: 'Cameras, lenses & photography gear'
+      name: "Photography",
+      icon: Camera,
+      iconBg: "bg-cyan-50 text-cyan-600 border-cyan-100",
+      deals: "45+ deals",
+      description: "Cameras, lenses, and creator gear",
     },
     {
       id: 7,
-      name: 'Wearables',
-      icon: FiWatch,
-      color: 'from-teal-500 to-teal-600',
-      deals: '78+ deals',
-      description: 'Smartwatches & fitness trackers'
+      name: "Wearables",
+      icon: Watch,
+      iconBg: "bg-teal-50 text-teal-600 border-teal-100",
+      deals: "78+ deals",
+      description: "Smartwatches and fitness trackers",
     },
     {
       id: 8,
-      name: 'Gaming',
-      icon: FiAirplay,
-      color: 'from-red-500 to-red-600',
-      deals: '95+ deals',
-      description: 'Gaming consoles & accessories'
-    }
+      name: "Gaming",
+      icon: Gamepad2,
+      iconBg: "bg-indigo-50 text-indigo-600 border-indigo-100",
+      deals: "95+ deals",
+      description: "Consoles, controllers, and accessories",
+    },
   ];
 
   return (
-    <section className="py-16 bg-white">
+    <section className="py-16 md:py-20 bg-white border-b border-neutral-100">
       <div className="container mx-auto px-6">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-neutral-800 mb-4">
+          <span className="inline-block text-xs font-semibold uppercase tracking-wider text-primary-600 bg-primary-50 border border-primary-100 px-3 py-1 rounded-full mb-3">
+            Categories
+          </span>
+          <h2 className="text-3xl md:text-4xl font-display font-bold text-neutral-900 mb-3 tracking-tight">
             Trending Categories
           </h2>
-          <p className="text-lg text-neutral-600 max-w-2xl mx-auto">
-            Explore our most popular product categories and discover amazing deals across different niches.
+          <p className="text-base md:text-lg text-neutral-500 max-w-2xl mx-auto">
+            Browse popular niches and jump straight to the best price drops.
           </p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
           {categories.map((category) => {
             const IconComponent = category.icon;
             return (
               <div
                 key={category.id}
-                className="group relative cursor-pointer"
-                onMouseEnter={() => setHoveredCategory(category.id)}
-                onMouseLeave={() => setHoveredCategory(null)}
+                className="group bg-white border border-neutral-200/80 hover:border-primary-300 rounded-2xl p-5 md:p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md cursor-pointer flex flex-col justify-between"
               >
-                <div className={`
-                  relative overflow-hidden rounded-2xl p-6 text-center transition-all duration-300 transform
-                  ${hoveredCategory === category.id ? 'scale-105 shadow-xl' : 'scale-100 shadow-medium'}
-                  bg-gradient-to-br ${category.color}
-                `}>
-                  <div className="relative z-10">
-                    <div className="w-12 h-12 mx-auto mb-4 text-white">
-                      <IconComponent size={48} />
-                    </div>
-                    <h3 className="text-lg font-semibold text-white mb-2">
-                      {category.name}
-                    </h3>
-                    <p className="text-sm text-white/90 mb-3">
-                      {category.deals}
-                    </p>
-                    <p className={`text-xs text-white/80 transition-all duration-300 ${
-                      hoveredCategory === category.id ? 'opacity-100' : 'opacity-0'
-                    }`}>
-                      {category.description}
-                    </p>
+                <div className="flex items-start justify-between mb-4">
+                  <div
+                    className={`w-11 h-11 rounded-xl border flex items-center justify-center transition-transform duration-200 group-hover:scale-105 ${category.iconBg}`}
+                  >
+                    <IconComponent className="w-5 h-5" strokeWidth={1.85} />
                   </div>
-                  
-                  {/* Animated background effect */}
-                  <div className={`
-                    absolute inset-0 bg-white/10 transition-all duration-300
-                    ${hoveredCategory === category.id ? 'opacity-100' : 'opacity-0'}
-                  `} />
+                  <ArrowUpRight className="w-4 h-4 text-neutral-300 group-hover:text-primary-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200" />
+                </div>
+
+                <div>
+                  <h3 className="text-base md:text-lg font-semibold text-neutral-900 mb-1 group-hover:text-primary-700 transition-colors">
+                    {category.name}
+                  </h3>
+                  <p className="text-xs md:text-sm text-neutral-500 leading-relaxed mb-3">
+                    {category.description}
+                  </p>
+                  <span className="inline-block text-[11px] font-medium text-neutral-600 bg-neutral-100 px-2.5 py-0.5 rounded-full">
+                    {category.deals}
+                  </span>
                 </div>
               </div>
             );

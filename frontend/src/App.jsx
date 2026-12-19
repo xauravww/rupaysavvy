@@ -24,13 +24,13 @@ function App() {
           <meta property="og:title" content="Rupay Savvy - Best Deals & Product Reviews" />
           <meta property="og:description" content="Discover the best deals, product reviews, and money-saving tips at Rupay Savvy." />
           <meta property="og:type" content="website" />
-          <meta property="og:url" content="https://rupaysavvy.in" />
-          <meta property="og:image" content="https://rupaysavvy.in/assets/rupay-savvy-transparent.png" />
+          <meta property="og:url" content="https://rupaysavvy.bysaurav.com" />
+          <meta property="og:image" content="https://rupaysavvy.bysaurav.com/assets/rupay-savvy-transparent.png" />
           <meta name="twitter:card" content="summary_large_image" />
           <meta name="twitter:title" content="Rupay Savvy - Best Deals & Product Reviews" />
           <meta name="twitter:description" content="Discover the best deals, product reviews, and money-saving tips at Rupay Savvy." />
-          <meta name="twitter:image" content="https://rupaysavvy.in/assets/rupay-savvy-transparent.png" />
-          <link rel="canonical" href="https://rupaysavvy.in" />
+          <meta name="twitter:image" content="https://rupaysavvy.bysaurav.com/assets/rupay-savvy-transparent.png" />
+          <link rel="canonical" href="https://rupaysavvy.bysaurav.com" />
         </Helmet>
         <NavbarContextFunction>
           <SearchContextFunction>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { AlertTriangle } from 'lucide-react';
 
 class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -25,7 +26,9 @@ class ErrorBoundary extends React.Component {
       return (
         <div className="min-h-screen bg-gradient-to-br from-neutral-50 to-neutral-100 flex items-center justify-center px-6">
           <div className="max-w-md w-full bg-white rounded-2xl shadow-large p-8 text-center">
-            <div className="text-6xl mb-6">😵</div>
+            <div className="w-16 h-16 mx-auto mb-6 rounded-2xl bg-rose-50 border border-rose-100 text-rose-600 flex items-center justify-center">
+              <AlertTriangle className="w-8 h-8" strokeWidth={1.75} />
+            </div>
             <h1 className="text-2xl font-display font-bold text-neutral-800 mb-4">
               Oops! Something went wrong
             </h1>

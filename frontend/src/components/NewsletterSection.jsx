@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FiMail, FiCheck, FiGift } from 'react-icons/fi';
+import { Mail, Check, Gift } from 'lucide-react';
 import { toast } from 'react-toastify';
 
 const NewsletterSection = () => {
@@ -30,19 +30,21 @@ const NewsletterSection = () => {
   ];
 
   return (
-    <section className="py-16 bg-gradient-to-br from-primary-600 via-primary-700 to-primary-800 relative overflow-hidden">
-      {/* Background decorations */}
-      <div className="absolute inset-0">
-        <div className="absolute top-0 left-0 w-64 h-64 bg-white/5 rounded-full -translate-x-32 -translate-y-32" />
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-white/5 rounded-full translate-x-48 translate-y-48" />
-        <div className="absolute top-1/2 left-1/2 w-32 h-32 bg-white/10 rounded-full -translate-x-16 -translate-y-16" />
-      </div>
+    <section className="py-16 md:py-20 bg-gradient-to-br from-primary-700 via-primary-600 to-sky-700 relative overflow-hidden">
+      <div
+        className="absolute inset-0 opacity-[0.08] pointer-events-none"
+        style={{
+          backgroundImage: 'radial-gradient(#ffffff 1px, transparent 1px)',
+          backgroundSize: '24px 24px',
+        }}
+      />
+      <div className="absolute -bottom-24 right-0 w-[520px] h-[320px] bg-sky-300/15 blur-3xl rounded-full pointer-events-none" />
 
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
           <div className="mb-8">
-            <div className="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-6">
-              <FiGift size={40} className="text-white" />
+            <div className="w-14 h-14 bg-white/15 border border-white/25 backdrop-blur-sm rounded-2xl flex items-center justify-center mx-auto mb-5">
+              <Gift className="w-7 h-7 text-white" strokeWidth={1.85} />
             </div>
             <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-4">
               Never Miss a Great Deal Again!
@@ -61,8 +63,8 @@ const NewsletterSection = () => {
               <ul className="space-y-4">
                 {benefits.map((benefit, index) => (
                   <li key={index} className="flex items-center text-primary-100">
-                    <div className="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
-                      <FiCheck size={16} className="text-white" />
+                    <div className="w-6 h-6 bg-emerald-400/20 border border-emerald-300/40 rounded-full flex items-center justify-center mr-3.5 flex-shrink-0">
+                      <Check className="w-3.5 h-3.5 text-emerald-200" strokeWidth={2.5} />
                     </div>
                     <span className="text-lg">{benefit}</span>
                   </li>
@@ -88,7 +90,7 @@ const NewsletterSection = () => {
                         className="w-full px-6 py-4 pl-14 bg-white/20 border border-white/30 rounded-xl text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-transparent transition-all duration-200"
                         required
                       />
-                      <FiMail className="absolute left-4 top-1/2 transform -translate-y-1/2 text-white/70" size={20} />
+                      <Mail className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-white/70" strokeWidth={1.85} />
                     </div>
                   </div>
                   
@@ -113,8 +115,8 @@ const NewsletterSection = () => {
                 </form>
               ) : (
                 <div className="text-center py-8">
-                  <div className="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <FiCheck size={32} className="text-white" />
+                  <div className="w-14 h-14 bg-emerald-400/20 border border-emerald-300/40 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <Check className="w-7 h-7 text-emerald-200" strokeWidth={2.5} />
                   </div>
                   <h3 className="text-2xl font-bold text-white mb-2">
                     Welcome to the family!

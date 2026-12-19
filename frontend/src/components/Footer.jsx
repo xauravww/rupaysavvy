@@ -1,6 +1,7 @@
 import React, { useContext } from 'react';
 import { FaFacebookF, FaTwitter, FaInstagram, FaLinkedinIn ,FaPinterest } from 'react-icons/fa';
 import { navbarContext } from '../context/NavbarContext';
+import { Heart } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 function Footer() {
@@ -129,7 +130,7 @@ function Footer() {
                 {/* Bottom Bar */}
                 <div className="border-t border-neutral-800 mt-8 pt-8 text-center">
                     <p className="text-neutral-400">
-                        &copy; {new Date().getFullYear()} Rupay Savvy. All rights reserved. Made with ❤️ for smart shoppers.
+                        &copy; {new Date().getFullYear()} Rupay Savvy. All rights reserved. Built with <Heart className="inline-block w-3.5 h-3.5 text-rose-400 fill-rose-400 mx-0.5 -mt-0.5" aria-hidden="true" /> for smart shoppers.
                     </p>
                 </div>
             </div>
